@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>🎁 birthday surprise · pop! with music</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Fredoka+One&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #fad0c4, #fbc2c2, #ffe29a, #c9e4ff, #d0f0fd);
+            background-size: 500% 500%;
+            animation: dreamyGradient 18s ease infinite;
+            font-family: 'Quicksand', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            margin: 0;
+            padding: 16px;
+        }
+
+        @keyframes dreamyGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .surprise-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 60px 20px 60px 20px;
+            box-shadow: 0 30px 50px rgba(0,0,0,0.2), 0 10px 20px rgba(255,215,215,0.6);
+            padding: 2.5rem 2rem;
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+            z-index: 20;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 3px solid rgba(255,255,240,0.9);
+            animation: floatIn 1s ease-out;
+        }
+
+        @keyframes floatIn {
+            0% { opacity: 0; transform: scale(0.8) translateY(30px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        h1 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2.8rem;
+            color: #b34180;
+            text-shadow: 4px 4px 0 #ffdab9, 6px 6px 0 rgba(255,160,160,0.4);
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+            word-break: break-word;
+        }
+
+        .teaser {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #6b4f7c;
+            background: rgba(255,255,230,0.6);
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            margin: 1rem 0 1.5rem;
+            backdrop-filter: blur(4px);
+            border: 1px solid #ffe4b5;
+        }
+
+        .gift-wrapper {
+            cursor: pointer;
+            transition: transform 0.2s;
+            display: inline-block;
+            padding: 20px 40px;
+            border-radius: 120px;
+            background: rgba(255,255,250,0.5);
+            margin: 20px 0 10px;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .gift-wrapper:hover {
+            transform: scale(1.08);
+        }
+
+        .gift-wrapper:active {
+            transform: scale(0.95);
+        }
+
+        .gift-box {
+            font-size: 12rem;
+            line-height: 1;
+            color: #e94b3c;
+            filter: drop-shadow(0 20px 15px #ffb6b6);
+            animation: wobble 3s infinite ease-in-out;
+            position: relative;
+        }
+
+        .gift-box i {
+            transition: all 0.2s;
+        }
+
+        .gift-shine {
+            position: relative;
+            display: inline-block;
+        }
+        .gift-shine::after {
+            content: '';
+            position: absolute;
+            top: 10%;
+            left: 15%;
+            width: 25%;
+            height: 20%;
+            background: radial-gradient(circle, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0) 80%);
+            border-radius: 50%;
+            opacity: 0.8;
+            pointer-events: none;
+        }
+
+        @keyframes wobble {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(6deg) scale(1.02); }
+            75% { transform: rotate(-6deg) scale(0.98); }
+        }
+
+        .surprise-message {
+            margin-top: 2rem;
+            padding: 1.8rem 1.5rem;
+            background: rgba(255, 248, 220, 0.9);
+            backdrop-filter: blur(4px);
+            border-radius: 70px 20px 70px 20px;
+            border: 4px solid white;
+            box-shadow: inset 0 0 30px #ffe4e1, 0 20px 30px rgba(0,0,0,0.1);
+            transition: all 0.6s ease;
+        }
+
+        .surprise-message h2 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2.8rem;
+            color: #d45d79;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 0 #fceda5;
+        }
+
+        .surprise-message p {
+            font-size: 1.7rem;
+            font-weight: 600;
+            color: #3f2b4b;
+            margin: 1rem 0;
+            line-height: 1.4;
+        }
+
+        .signature {
+            font-size: 1.6rem !important;
+            color: #a6426f;
+            background: #ffefd7;
+            display: inline-block;
+            padding: 0.4rem 2rem;
+            border-radius: 40px;
+            font-style: italic;
+            margin-top: 0.8rem;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.8s forwards;
+        }
+
+        @keyframes fadeInUp {
+            0% { opacity: 0; transform: translateY(40px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .balloon-world {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+            overflow: hidden;
+        }
+
+        .balloon {
+            position: absolute;
+            bottom: -150px;
+            width: 50px;
+            height: 65px;
+            background-color: #ff8a8a;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            box-shadow: inset -8px -8px 0 rgba(0,0,0,0.07);
+            animation: floatUp 12s linear infinite;
+            transform-origin: bottom center;
+        }
+
+        .balloon::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.7);
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 5px #fff9;
+        }
+
+        .balloon::before {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            top: 12%;
+            left: 20%;
+            box-shadow: 0 0 8px white;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(3deg);
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(-120vh) rotate(-6deg);
+                opacity: 0.4;
+            }
+        }
+
+        .click-hint {
+            font-size: 1.2rem;
+            color: #996b8c;
+            background: #fff0d4;
+            padding: 0.4rem 1.4rem;
+            border-radius: 40px;
+            display: inline-block;
+            margin: 10px 0 0;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            border: 1px dashed #e5989e;
+        }
+
+        @media (max-width: 500px) {
+            h1 { font-size: 2.2rem; }
+            .teaser { font-size: 1.2rem; }
+            .gift-box { font-size: 8rem; }
+            .surprise-message h2 { font-size: 2.2rem; }
+            .surprise-message p { font-size: 1.4rem; }
+            .signature { font-size: 1.2rem !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="balloon-world" id="balloonContainer"></div>
+
+    <div class="surprise-card">
+        <h1>🎂 Happy Birthday! 🎂</h1>
+        <div class="teaser">✨ a little surprise ✨</div>
+
+        <div id="giftTrigger" class="gift-wrapper" role="button" tabindex="0" aria-label="Open birthday surprise">
+            <div class="gift-box gift-shine">
+                <i class="fas fa-gift"></i>
+            </div>
+        </div>
+        <div class="click-hint">
+            <i class="fas fa-mouse-pointer"></i> tap the gift
+        </div>
+
+        <div id="surpriseBox" class="surprise-message hidden">
+            <h2>🎈 SURPRISE! 🎈</h2>
+            <p>hope your day sparkles<br> with joy & confetti!</p>
+            <div class="signature">
+                <i class="fas fa-heart" style="color:#ff5e7c;"></i> with love, your friend
+                <i class="fas fa-music" style="margin-left: 8px; color:#a56bbd;"></i>
+            </div>
+            <div style="font-size:2rem; margin-top:1rem;">🥳🎉🎁</div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1"></script>
+    <script>
+        (function() {
+            // ---------- balloon background ----------
+            const balloonContainer = document.getElementById('balloonContainer');
+            const balloonColors = [
+                '#FFB3BA', '#FFDFBA', '#FFFFBA', '#BAFFC9', '#BAE1FF', 
+                '#D4A5FF', '#FFA5D4', '#A5D4FF', '#FFCCB3', '#C5E0B4'
+            ];
+
+            function createBalloon() {
+                const balloon = document.createElement('div');
+                balloon.classList.add('balloon');
+                const color = balloonColors[Math.floor(Math.random() * balloonColors.length)];
+                balloon.style.backgroundColor = color;
+                const left = Math.random() * 90 + 5; 
+                balloon.style.left = left + '%';
+                const scale = 0.7 + Math.random() * 0.8;
+                balloon.style.transform = `scale(${scale})`;
+                const duration = 9 + Math.random() * 12;
+                balloon.style.animationDuration = duration + 's';
+                const delay = Math.random() * 10;
+                balloon.style.animationDelay = delay + 's';
+                balloon.style.filter = `hue-rotate(${Math.random() * 30 - 15}deg)`;
+                return balloon;
+            }
+
+            for (let i = 0; i < 22; i++) {
+                balloonContainer.appendChild(createBalloon());
+            }
+
+            // ---------- music: short happy birthday melody (web audio) ----------
+            function playBirthdayTune() {
+                // Check if browser supports AudioContext
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContext) {
+                    console.log("Web Audio API not supported");
+                    return;
+                }
+
+                const audioCtx = new AudioContext();
+                // Ensure context is running (will be resumed after scheduling)
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+
+                const now = audioCtx.currentTime;
+
+                // Helper to play a note with a simple envelope
+                function playNote(frequency, startTime, duration, volume = 0.2) {
+                    const osc = audioCtx.createOscillator();
+                    const gainNode = audioCtx.createGain();
+                    osc.type = 'sine'; // soft, pleasant tone
+                    osc.frequency.value = frequency;
+
+                    gainNode.gain.setValueAtTime(0, startTime);
+                    gainNode.gain.linearRampToValueAtTime(volume, startTime + 0.02); // quick attack
+                    gainNode.gain.exponentialRampToValueAtTime(0.001, startTime + duration); // decay
+
+                    osc.connect(gainNode);
+                    gainNode.connect(audioCtx.destination);
+
+                    osc.start(startTime);
+                    osc.stop(startTime + duration + 0.1);
+                }
+
+                // Notes for "Happy Birthday" (first phrase) – key of C
+                // Frequencies: G4=392, A4=440, C5=523.25
+                const noteG = 392.00;
+                const noteA = 440.00;
+                const noteC = 523.25;
+                const noteB = 493.88; // B4 for the end
+
+                // Simple happy birthday riff: G G A G C B (then a little pause and a final high G? but short)
+                // We'll play 6 notes to make it recognizable yet short.
+                const beat = 0.45; // seconds per note
+
+                playNote(noteG, now + 0.1, beat * 0.9);
+                playNote(noteG, now + 0.1 + beat, beat * 0.9);
+                playNote(noteA, now + 0.1 + beat * 2, beat * 0.9);
+                playNote(noteG, now + 0.1 + beat * 3, beat * 0.9);
+                playNote(noteC, now + 0.1 + beat * 4, beat * 1.2); // longer "you"
+                playNote(noteB, now + 0.1 + beat * 5.5, beat * 1.5, 0.25); // final note with slight volume
+
+                // Optional extra little "happy" ending (short high note)
+                playNote(noteC * 1.5, now + 0.1 + beat * 7.5, beat * 0.8, 0.15);
+            }
+
+            // ---------- surprise reveal ----------
+            const gift = document.getElementById('giftTrigger');
+            const surpriseMsg = document.getElementById('surpriseBox');
+            const teaserEl = document.querySelector('.teaser');
+            const hintEl = document.querySelector('.click-hint');
+            let revealed = false;
+
+            function fireConfetti() {
+                confetti({
+                    particleCount: 150,
+                    spread: 80,
+                    origin: { y: 0.6 },
+                    startVelocity: 25,
+                    colors: ['#f9d5e5', '#fce6b4', '#b5e6c3', '#ffb3ba', '#c4b0ff']
+                });
+                setTimeout(() => {
+                    confetti({
+                        particleCount: 80,
+                        angle: 60,
+                        spread: 55,
+                        origin: { x: 0, y: 0.6 }
+                    });
+                }, 150);
+                setTimeout(() => {
+                    confetti({
+                        particleCount: 80,
+                        angle: 120,
+                        spread: 55,
+                        origin: { x: 1, y: 0.6 }
+                    });
+                }, 300);
+                setTimeout(() => {
+                    confetti({
+                        particleCount: 200,
+                        spread: 100,
+                        origin: { y: 0.5 },
+                        startVelocity: 30,
+                        decay: 0.9,
+                        shapes: ['star']
+                    });
+                }, 500);
+            }
+
+            function revealSurprise() {
+                if (revealed) return;
+                revealed = true;
+
+                // Play the birthday music as part of the gift
+                playBirthdayTune();
+
+                gift.style.transition = 'opacity 0.3s, transform 0.2s';
+                gift.style.opacity = '0';
+                teaserEl.style.transition = 'opacity 0.3s';
+                teaserEl.style.opacity = '0';
+                hintEl.style.transition = 'opacity 0.3s';
+                hintEl.style.opacity = '0';
+
+                setTimeout(() => {
+                    gift.style.display = 'none';
+                    teaserEl.style.display = 'none';
+                    hintEl.style.display = 'none';
+
+                    surpriseMsg.classList.remove('hidden');
+                    surpriseMsg.classList.add('fade-in');
+
+                    fireConfetti();
+
+                    for (let i = 0; i < 5; i++) {
+                        setTimeout(() => {
+                            balloonContainer.appendChild(createBalloon());
+                        }, i * 200);
+                    }
+                }, 300);
+            }
+
+            gift.addEventListener('click', revealSurprise);
+            gift.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    revealSurprise();
+                }
+            });
+
+            // tiny pre-confetti on load
+            window.addEventListener('load', () => {
+                setTimeout(() => {
+                    confetti({
+                        particleCount: 30,
+                        spread: 45,
+                        origin: { y: 0.5, x: 0.5 },
+                        startVelocity: 15,
+                        colors: ['#f9d0c0', '#ffe6b0', '#c9e4ff']
+                    });
+                }, 600);
+            });
+
+            // keep balloon count fresh
+            setInterval(() => {
+                if (balloonContainer.children.length < 30) {
+                    balloonContainer.appendChild(createBalloon());
+                } else {
+                    if (balloonContainer.firstChild) {
+                        balloonContainer.removeChild(balloonContainer.firstChild);
+                    }
+                    balloonContainer.appendChild(createBalloon());
+                }
+            }, 4000);
+        })();
+    </script>
+</body>
+</html>
